@@ -9,3 +9,33 @@
     scrollbar-width: none;
   }
 }
+
+/* Scalable Emulator for iPad Pro & Small Laptops */
+@media (max-width: 1400px) {
+  .sticky.top-8 {
+    transform: scale(0.8);
+    transform-origin: top right;
+  }
+}
+
+@media (max-width: 1200px) {
+  .sticky.top-8 {
+    transform: scale(0.7);
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Layout change for tablets in portrait or smaller screens */
+  .flex-row {
+    flex-direction: column !important;
+  }
+  .sticky.top-8 {
+    transform: scale(1);
+    position: relative !important;
+    top: 0 !important;
+    margin-top: 2rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+}
