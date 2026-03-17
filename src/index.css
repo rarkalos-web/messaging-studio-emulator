@@ -10,22 +10,29 @@
   }
 }
 
-/* Scalable Emulator for iPad Pro & Small Laptops */
-@media (max-width: 1400px) {
+/* Responsive scaling for iPad Pro & Tablets (Landscape) */
+@media (min-width: 1025px) and (max-width: 1380px) {
+  .flex-row {
+    flex-direction: row !important; /* Force side-by-side layout */
+    flex-wrap: nowrap !important;
+    gap: 1rem !important;
+  }
+  
+  /* Scale down the phone emulators to fit the screen */
   .sticky.top-8 {
-    transform: scale(0.8);
+    transform: scale(0.65) !important; 
     transform-origin: top right;
+    margin-left: -80px; /* Pull emulators closer to the center */
+  }
+  
+  /* Slightly shrink the form container to gain more space */
+  form, .w-full.max-w-2xl {
+    max-width: 420px !important;
   }
 }
 
-@media (max-width: 1200px) {
-  .sticky.top-8 {
-    transform: scale(0.7);
-  }
-}
-
+/* Mobile & Portrait Tablet View (Stacked layout) */
 @media (max-width: 1024px) {
-  /* Layout change for tablets in portrait or smaller screens */
   .flex-row {
     flex-direction: column !important;
   }
